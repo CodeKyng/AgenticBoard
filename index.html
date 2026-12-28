@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgenticBoard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="logo">AgenticBoard</div>
+      <div class="topbar-actions">
+        <button id="ai-settings-btn" class="btn btn-ghost">AI Settings</button>
+      </div>
+    </header>
+
+    <div class="main">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>Projects</h2>
+          <button id="new-project-btn" class="btn btn-primary btn-sm">+ New</button>
+        </div>
+        <ul id="project-list" class="project-list"></ul>
+      </aside>
+
+      <!-- Board Area -->
+      <section class="board-area">
+        <div class="board-header">
+          <h1 id="current-project-name">Select a project</h1>
+          <button id="add-task-btn" class="btn btn-primary" disabled>+ Add Task</button>
+        </div>
+
+        <div class="kanban" id="kanban">
+          <div class="column" data-status="backlog">
+            <h3>Backlog</h3>
+            <div class="task-list" id="list-backlog"></div>
+          </div>
+          <div class="column" data-status="in-progress">
+            <h3>In Progress</h3>
+            <div class="task-list" id="list-in-progress"></div>
+          </div>
+          <div class="column" data-status="review">
+            <h3>Review</h3>
+            <div class="task-list" id="list-review"></div>
+          </div>
+          <div class="column" data-status="done">
+            <h3>Done</h3>
+            <div class="task-list" id="list-done"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chat Panel -->
+      <aside class="chat-panel">
+        <div class="chat-header">
+          <h2>Project Manager Agent</h2>
+          <span class="status-dot" id="agent-status"></span>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+          <div class="message system">
+            Ask me to create projects, add tasks, move cards, or summarize the board.
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <textarea id="chat-input" placeholder="e.g. Create a task called 'Design landing page' in Backlog" rows="2"></textarea>
+          <button id="send-btn" class="btn btn-primary">Send</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Simple Modal for AI Settings (placeholder) -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>AI Settings</h2>
+      <p>LLM configuration will be handled by the official runtime in Phase 2.</p>
+      <button id="close-settings" class="btn btn-primary">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="site-actions.js"></script>
+</body>
+</html>
